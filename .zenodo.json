@@ -1,0 +1,26 @@
+{
+  "title": "A superlinear lower bound for unweighted directed distance preservers with ⌊√n⌋ pairs",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-31",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "For every sufficiently large integer n, we construct a simple unweighted digraph on n vertices with exactly ⌊√n⌋ distinct reachable ordered pairs for which every exact distance preserver requires Ω(n√(log log n / log log log n)) arcs. In undirected graphs, linearly many edges suffice at the same pair budget. Each specified pair in our construction has a unique shortest path, and these paths together cover every arc. We start from the ordered grid paths of Wu and Peng, whose integer lengths distinguish competing sequences of vertices. Subdividing every arc at least once would leave at most twice as many arcs as vertices. We replace each grid vertex by a block of intersecting lattice lines and let many routes share a long directed chain between blocks. A walk can switch lines at an intersection without losing a hop on that visit. Summing a linear functional over all visits shows that every such change of direction costs hops on the full route. Each shared chain then allows a change in just one digit of the line label. Successive chains use different digits, so the destination determines every exit.",
+  "keywords": [
+    "distance preservers",
+    "unweighted directed graphs",
+    "unique shortest paths",
+    "lower bounds"
+  ],
+  "access_right": "open",
+  "license": "mit"
+}
