@@ -48,6 +48,17 @@ A separate test equalizes the passage lengths in the five-block example. It chec
 
 These small routing examples use auxiliary tables and exceed the square-root pair budget. The program separately checks integer budget inequalities for $2\le k\le64$ and both endpoints of five rounding intervals at $k=2$. The proof for arbitrary parameters and all sufficiently large orders is analytic.
 
+## Formalization in Lean 4
+
+The companion archive `unweighted-directed-distance-preservers-lean4-v101.tar.gz` formalizes all four numbered results in the paper: Theorem 1 (`DP.main`), Lemma 2 (`DP.ordered_grid_table`), Lemma 3 (`DP.lattice_block`), and Theorem 4 (`DP.unique_and_cover`).
+
+Because the archive uses a flat directory layout containing its own `README.md` and `LICENSE`, unpack it into a dedicated subdirectory to avoid overwriting files in this repository:
+
+~~~sh
+mkdir -p lean4 && tar -xzf unweighted-directed-distance-preservers-lean4-v101.tar.gz -C lean4
+(cd lean4 && shasum -a 256 -c SHA256SUMS && python3 -IB -W error check_bundle.py)
+~~~
+
 ## Checking the files and building the paper
 
 Check the distributed files before rebuilding, since a new PDF can contain a different creation timestamp.

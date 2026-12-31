@@ -686,9 +686,18 @@ argument and exceed the square-root pair budget. The program also
 checks finite instances of the counting and rounding inequalities.
 The proof for arbitrary $k$ and all sufficiently large $n$ is analytic.
 
+\section*{Formalization}
+
+A companion Lean~4 archive (\nolinkurl{unweighted-directed-distance-preservers-lean4-v101.tar.gz}) formalizes all four numbered results in this paper: Theorem~\ref{thm:main}, Lemma~\ref{lem:table}, Lemma~\ref{lem:block}, and Theorem~\ref{thm:unique}. Because the archive uses a flat layout containing its own \texttt{README.md} and \texttt{LICENSE}, extract it into a fresh subdirectory and run the bundled checksum and integrity checks there:
+\begin{quote}\footnotesize\ttfamily
+mkdir -p lean4\\
+tar -xzf unweighted-directed-distance-preservers-lean4-v101.tar.gz -C lean4\\
+(cd lean4 \&\& shasum -a 256 -c SHA256SUMS \&\& python3 -IB -W error check\_bundle.py)
+\end{quote}
+
 \section*{Author contributions and use of AI}
 
-Qian Peng and Peiwei Wu conceived the research program, formulated the theoretical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, formulated the theoretical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \clearpage
 \begin{thebibliography}{11}

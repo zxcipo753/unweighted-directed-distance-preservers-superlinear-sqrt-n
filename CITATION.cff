@@ -10,7 +10,8 @@ authors:
   - family-names: "Wu"
     given-names: "Peiwei"
     orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "1.0.0"
+version: "1.0.1"
+doi: "10.5281/zenodo.25830057"
 date-released: "2026-12-31"
 repository-code: "https://github.com/zxcipo753/unweighted-directed-distance-preservers-superlinear-sqrt-n"
 license: MIT
