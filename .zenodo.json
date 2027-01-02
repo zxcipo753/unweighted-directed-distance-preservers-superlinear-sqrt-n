@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-31",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -14,7 +14,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "First released on 2026-12-31 (v1 DOI: 10.5281/zenodo.25830058). For every sufficiently large integer n, we construct a simple unweighted digraph on n vertices with exactly ⌊√n⌋ distinct reachable ordered pairs for which every exact distance preserver requires Ω(n√(log log n / log log log n)) arcs. In undirected graphs, linearly many edges suffice at the same pair budget. Each specified pair in our construction has a unique shortest path, and these paths together cover every arc. We start from the ordered grid paths of Wu and Peng, whose integer lengths distinguish competing sequences of vertices. Subdividing every arc at least once would leave at most twice as many arcs as vertices. We replace each grid vertex by a block of intersecting lattice lines and let many routes share a long directed chain between blocks. A walk can switch lines at an intersection without losing a hop on that visit. Summing a linear functional over all visits shows that every such change of direction costs hops on the full route. Each shared chain then allows a change in just one digit of the line label. Successive chains use different digits, so the destination determines every exit. The companion Lean 4 archive formalizes all four numbered results: Theorem 1, Lemma 2, Lemma 3, and Theorem 4.",
+  "description": "<p>First released on 2026-12-31 (version 1.0.0, DOI 10.5281/zenodo.25830058). Version 1.0.1 (DOI 10.5281/zenodo.25852020) introduced the accompanying Lean 4 formalization covering the four numbered results. Version 1.0.2 (2027-01-02) refines the exposition and updates the accompanying Lean 4 archive (unweighted-directed-distance-preservers-lean4-v102.tar.gz) to match the revised manuscript without changing the mathematical statements.</p><p>For every sufficiently large integer n, we construct a simple unweighted digraph on n vertices with exactly ⌊√n⌋ distinct reachable ordered pairs for which every exact distance preserver requires Ω(n√(log log n / log log log n)) arcs. The unique shortest paths for these pairs cover every arc. In undirected graphs, linear size suffices at this budget.</p><p>Wu and Peng separate grid routes by assigning integer lengths. Subdividing every arc even once would leave at most twice as many arcs as vertices. We replace grid vertices by blocks of intersecting lattice lines. Many routes share a long chain between blocks. For each generating pair, the chain lengths force every shortest walk to visit the prescribed blocks in order. Within one block a walk can switch lines at no extra cost by ending one offset lower. Summing the increments of a linear functional over the route cancels the offsets, forcing a shortest walk to follow its incoming line in each block. Each passage on this route frees a different digit of the line label, so the destination fixes every exit.</p>",
   "keywords": [
     "distance preservers",
     "unweighted directed graphs",
@@ -25,22 +25,25 @@
   "license": "mit",
   "related_identifiers": [
     {
+      "identifier": "10.5281/zenodo.25852020",
+      "scheme": "doi",
+      "relation": "isNewVersionOf",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "https://github.com/zxcipo753/unweighted-directed-distance-preservers-superlinear-sqrt-n",
       "scheme": "url",
       "relation": "isSupplementedBy",
       "resource_type": "software"
-    },
-    {
-      "identifier": "10.5281/zenodo.25830057",
-      "scheme": "doi",
-      "relation": "isVersionOf",
-      "resource_type": "publication-preprint"
-    },
-    {
-      "identifier": "10.5281/zenodo.25830058",
-      "scheme": "doi",
-      "relation": "isNewVersionOf",
-      "resource_type": "publication-preprint"
     }
-  ]
+  ],
+  "language": "eng",
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "type": "ContactPerson",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "notes": "Qian Peng is the sole corresponding author (qianpeng@student.unimelb.edu.au)."
 }

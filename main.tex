@@ -5,7 +5,8 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
-\usepackage[colorlinks=true,allcolors=blue!20!black,bookmarksnumbered=true]{hyperref}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,allcolors=black,bookmarksnumbered=true]{hyperref}
 \hypersetup{
   pdftitle={A superlinear lower bound for unweighted directed distance preservers with floor(sqrt(n)) pairs},
   pdfauthor={Qian Peng and Peiwei Wu},
@@ -16,6 +17,7 @@
 \clubpenalty=10000
 \widowpenalty=10000
 \displaywidowpenalty=10000
+\postdisplaypenalty=10000
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\pairs}{\lfloor\sqrt n\rfloor}
@@ -34,35 +36,35 @@ For every sufficiently large integer $n$, we construct a simple unweighted
 digraph on $n$ vertices with exactly $\pairs$ distinct reachable ordered
 pairs for which every exact distance preserver requires
 $\Omega\bigl(n\sqrt{\log\log n/\log\log\log n}\bigr)$ arcs.
-In undirected graphs, linearly many edges suffice at the same pair budget.
-Each specified pair in our construction has a unique shortest path, and
-these paths together cover every arc. We start from the ordered grid
-paths of Wu and Peng, whose integer lengths distinguish competing
-sequences of vertices. Subdividing every arc at least once would
-leave at most twice as many arcs as vertices. We replace each grid vertex by a block of
-intersecting lattice lines and let many routes share a long directed
-chain between blocks. A walk can switch lines at an intersection without
-losing a hop on that visit. Summing a linear functional over all visits
-shows that every such change of direction costs hops on the full route.
-Each shared chain then allows a change in just one digit of the line
-label. Successive chains use different digits, so the destination
-determines every exit.
+The unique shortest paths for these pairs cover every arc.
+In undirected graphs, linear size suffices at this budget.
+Wu and Peng separate grid routes by assigning integer lengths.
+Subdividing every arc even once would leave at most twice as many
+arcs as vertices. We replace grid vertices by blocks of intersecting
+lattice lines. Many routes share a long chain between blocks.
+For each generating pair, the chain lengths force every shortest
+walk to visit the prescribed blocks in order. Within one block a
+walk can switch lines at no extra cost by ending one offset lower.
+Summing the increments of a linear functional over the route cancels
+the offsets, forcing a shortest walk to follow its incoming line in
+each block. Each passage on this route frees a
+different digit of the line label, so the destination fixes every exit.
 \end{abstract}
 
 \section{Introduction}
 
 How many distances can one always preserve with linearly many arcs?
-Let $G=(V,E)$ be a digraph on $n$ vertices, each arc of length one.
-Write $d_G(s,t)$ for the minimum number of arcs in a directed walk
-from $s$ to $t$, with value $+\infty$ if no such walk exists. Given a
-set $\mathcal P$ of $p$ ordered pairs, an \emph{exact distance preserver}
-is a spanning subgraph $H\subseteq G$ satisfying
-$d_H(s,t)=d_G(s,t)$ for every $(s,t)\in\mathcal P$.
+Let $G$ be an $n$-vertex digraph with unit arc lengths. A simple
+digraph has no loops and at most one arc per ordered pair.
+Write $d_G(s,t)$ for the minimum length of a directed walk from
+$s$ to $t$, or $+\infty$ if none exists. For a set $\mathcal P$ of $p$
+ordered pairs, an \emph{exact distance preserver} is a spanning
+subgraph $H\subseteq G$ with $d_H(s,t)=d_G(s,t)$ for each $(s,t)\in\mathcal P$.
 
-Coppersmith and Elkin~\cite{ce} proved that $O(n+p\sqrt n)$ edges
-suffice in undirected graphs, even with weights. In particular, every
-unweighted undirected graph admits a linear-size preserver for
-$p=\pairs$. Directing the edges changes the answer at this budget.
+In undirected graphs, even with weights, Coppersmith and
+Elkin~\cite{ce} proved that $O(n+p\sqrt n)$ edges suffice.
+At $p=\pairs$ this is linear. For unit-length digraphs the answer
+is different.
 
 \begin{theorem}\label{thm:main}
 There is an absolute constant $c>0$ such that, for every sufficiently
@@ -77,80 +79,96 @@ $G$, and every arc of $G$ lies on at least one of these paths.
 Consequently the only exact distance preserver for these pairs is $G$.
 \end{theorem}
 
-Bodwin and Vassilevska Williams~\cite[Conjecture~3 in the preprint]{bvw}
-conjectured that $O(n+(np)^{2/3})$ edges suffice for unweighted
-\emph{undirected} graphs. Since $(np)^{2/3}\le n$ for $p=\pairs$,
-Theorem~\ref{thm:main} rules out the directed analogue of the
-Bodwin--Vassilevska Williams bound. The undirected conjecture remains
-open. In that setting Green-Maimon and Parter~\cite[Theorem~1.2]{gp}
-give an $O(n+(np\log n)^{2/3})$ bound for every inclusion-minimal
-preserver. Our gain over linear size is sublogarithmic.
+Bodwin and Vassilevska Williams~\cite[Conjecture~3]{bvw} proposed
+that $O(n+(np)^{2/3})$ edges suffice in unweighted \emph{undirected}
+graphs. At $p=\pairs$ we have $(np)^{2/3}\le n$, so
+Theorem~\ref{thm:main} rules out the directed analogue of this bound.
+For unweighted undirected graphs, Green-Maimon and Parter~\cite[Theorem~1.2]{gp}
+proved an $O(n+(np\log n)^{2/3})$ bound for every inclusion-minimal
+preserver, one in which deleting any edge changes a demanded distance.
 
 \paragraph{The directed threshold.}
 Bodwin~\cite[Theorem~1 and Open Question~1 in the preprint]{bod}
-proved an $O(n+n^{2/3}p)$ upper bound for weighted digraphs and asked
-for the largest pair budget that always permits linear size, allowing
-different answers for weighted and unweighted graphs. This gives linear
-size for $p=O(n^{1/3})$. Theorem~\ref{thm:main} excludes the square-root
-endpoint even with unit lengths. The largest such budget remains open.
+asked how large $p$ can be if linear size is always to suffice,
+allowing different answers for weighted and unweighted digraphs.
+His bound of $O(n+n^{2/3}p)$ arcs for weighted digraphs gives linear
+size for $p=O(n^{1/3})$. Theorem~\ref{thm:main} excludes the
+square-root endpoint even with unit lengths. The largest such budget
+for unweighted digraphs remains open.
 
-For unweighted digraphs, Hoppenworth, Xu, and Xu
-\cite[Theorem~5.1 in the preprint]{hxx} give the upper bound
-$\widetilde O(n+n^{5/6}p^{2/3})$. Their lower bound
-$\Omega((np)^{2/3})$ for finite stretch uses \emph{weighted} digraphs
-and is stated for $\sqrt n\le p\le n^2$
-\cite[Theorem~6.1 in the preprint]{hxx}. The expression $(np)^{2/3}$
-is $\Theta(n)$ at the square-root scale. For nonsquare $n$ the floor
-$\pairs$ lies strictly below their stated range, and the weights
-preclude a direct application even at square orders.
-At $p=\pairs$, the upper bound of Lin~\cite[Theorem~1]{lin} for
-digraphs with positive lengths gives
-$O\bigl(n^{7/6}(\log\log n/\log n)^{1/3}\bigr)$ arcs.
+For unweighted digraphs, Hoppenworth, Xu, and Xu~\cite[Theorem~5.1
+in the preprint]{hxx} give the upper bound
+$\widetilde O(n+n^{5/6}p^{2/3})$, or $\widetilde O(n^{7/6})$
+at $p=\pairs$. At the same budget, Lin~\cite[Theorem~1]{lin}
+gives $O\bigl(n^{7/6}(\log\log n/\log n)^{1/3}\bigr)$ arcs for
+positive lengths. For nonnegative lengths and $1\le p\le n$,
+Peng and Wu~\cite[Theorem~1]{pw} show that every inclusion-minimal
+preserver has $O(n+(np)^{3/4})$ arcs. This gives $O(n^{9/8})$
+at $p=\pairs$.
 
-For reachability alone, Abboud and Bodwin~\cite{reach} proved that
-$O(n+(np)^{2/3})$ arcs suffice in digraphs. Thus one cannot prove
-Theorem~\ref{thm:main} simply by making every arc indispensable for
-reachability. Some demands must admit detours. Our construction makes
-every such detour strictly longer.
+The finite-stretch lower bound of Hoppenworth, Xu, and Xu~\cite[Theorem~6.1
+in the preprint]{hxx} is $\Omega((np)^{2/3})$. The expression
+$(np)^{2/3}$ is only $\Theta(n)$ at the square-root scale.
+Moreover, the construction uses weights and assumes $\sqrt n\le p\le n^2$,
+a range that excludes $\pairs$ for nonsquare $n$.
 
-\paragraph{From integer lengths to hops.}
-Wu and Peng~\cite[Theorems~1 and~2]{wp} constructed digraphs with
-positive integer lengths forcing at least
+For reachability alone, Abboud and Bodwin~\cite[Theorem~2 in the
+preprint]{reach} proved that $O(n+(np)^{2/3})$ arcs suffice in
+digraphs. For large $n$ such a preserver in the graph of
+Theorem~\ref{thm:main} omits an arc of some demanded shortest path.
+The pair remains reachable, so it admits a detour. Uniqueness makes
+that detour strictly longer.
+
+\paragraph{Sharing long paths.}
+Wu and Peng~\cite[Theorem~1]{wp} constructed digraphs with positive
+integer lengths forcing at least
 $(1-o(1))n\sqrt{\log n/\log\log n}$ arcs at $p=\pairs$.
-The obstacle to using their paths here is the number of new vertices.
-If private subdivisions insert $X$ vertices into a graph with $a$
-vertices and $m$ arcs, the new ratio of arcs to vertices is
-$(m+X)/(a+X)$. Subdividing every arc even once makes this ratio at
-most two.
+The obstacle to replacing these lengths by hop counts is the cost
+in vertices. Private subdivisions inserting $X$ vertices into a
+graph with $a$ vertices and $m$ arcs give an arc-to-vertex ratio of
+$(m+X)/(a+X)$. Subdividing every arc at least once gives $X\ge m$,
+so this ratio is at most two.
 
-The obstacle product of Abboud and Bodwin~\cite{ab} replaces outer
-vertices by inner graphs and extends outer edges into long paths.
-See also Bodwin et al.~\cite[Section~2]{bh} for the role of subdivision
-in separating a detour through other inner graphs from a detour within
-one. Here the outer paths come with different integer transit times.
-We implement each time by a directed chain shared by many routes.
-Sharing saves vertices but gives each arriving walk a choice of exits.
+The obstacle product of Abboud and Bodwin~\cite[p.~28:4]{ab} extends outer
+edges into long paths and replaces outer vertices by inner graphs.
+Bodwin et al.~\cite[Section~2.1]{bh} distinguish detours through a
+different sequence of inner graphs from those within the prescribed
+sequence. Subdivision penalizes the former. Here the outer arcs
+have different transit times. Sharing a directed chain among many
+routes saves vertices but gives each walk a choice of exits.
 
-To control the choice of exit we use the classical coordinate-by-coordinate
-routing of a butterfly network~\cite[Section~2 of the preprint]{pat}. On consecutive
-passages we allow successive digits of a label to change. A digit changed
-once cannot be restored. This argument needs a fixed order of passages
-and intact labels between them. Neither condition is automatic in a
-graph of intersecting lines. We enforce the order by the passage lengths
-and the direction of travel by a sum over the lines. The number of
-lines per color grows linearly with their length. This lets us use an
-arbitrarily large radix while keeping the number of demands below the
-square root of the number of vertices.
+Each route in the weighted construction gives an ordered list of
+vertices. We replace each vertex by a block of intersecting lattice
+lines. On passing to the next block, a walk can leave the shared
+chain on a line with a different label. If two passages could change
+the same digit of this label, a walk could change it at the first and
+restore it at the second. A walk that changes lists can indeed revisit
+a digit position.
+
+For a generating pair we first use the transit times to force every
+shortest walk to visit the prescribed blocks in order. Within one
+block a walk can switch lines without taking an extra step, since
+a drop in the line's offset can compensate for lost progress.
+Over the full route the offsets cancel. Summing the increments of a
+linear functional then forces a shortest walk to follow its incoming
+line in each block. Only now can we use the routing rule of a butterfly
+network~\cite[Section~2 of the preprint]{pat}. On the prescribed list
+each passage frees a different digit, so the final label fixes every
+exit. The number of lines per color grows in proportion to their
+length. This lets us fit the required digits without exceeding the
+pair budget.
 
 \section{An ordered table of block visits}\label{sec:table}
 
+Changing the block order should add more hops between blocks than
+a walk could save inside them. We encode the order by lists and assign
+integer costs to the moves between consecutive entries.
 Write $[m]=\{0,\ldots,m-1\}$. Fix an integer $k\ge2$ and put
 \begin{equation}\label{eq:grid}
        q=k^2 k!,\qquad N=q^{2k},\qquad B=16k^2q^2,\qquad W=kB^k.
 \end{equation}
-We first specify the order in which a path should visit the blocks of
-our graph. There are $N$ indices, one for each block. For each
-\emph{color} $i\in[k]$ we partition the indices into ordered lists.
+There are $N$ indices, one for each block. For each \emph{color}
+$i\in[k]$ we partition the indices into ordered lists.
 A \emph{transition} is an ordered pair of consecutive indices on a
 list. A \emph{table walk} follows transitions, with permission to change
 lists at any index and to repeat indices. Given integers $\sigma(e)$
@@ -179,8 +197,8 @@ endpoints,
 
 This is the finite construction of Wu and Peng~\cite[Theorem~2 and
 its proof]{wp}, with $q$ chosen to leave the factor $k^2$ in
-\eqref{eq:p0}. We give the full grid proof in Section~\ref{sec:grid}.
-Only the three properties above will be used before then.
+\eqref{eq:p0}. We defer the grid proof to Section~\ref{sec:grid}.
+Until then we use only the properties in Lemma~\ref{lem:table}.
 
 \paragraph{How much sharing is needed?}
 Suppose each block carries $D$ lines of $L$ vertices for every color,
@@ -190,44 +208,49 @@ at least $NDL$ vertices. The relevant comparison is
 \[
                   \frac{(p_0D)^2}{NDL}\le\frac{D}{k^4L}.
 \]
-Thus we can afford $D=k^3L$ labels. To gain a factor of order $k$
+With $D=k^3L$ the right side is $1/k$. To gain a factor of order $k$
 in density, we must fit the $kD$ lines into $O(DL)$ vertices while
-keeping all their arcs distinct.
+keeping their arcs distinct.
 
 A prescribed route costs at most $N(L-1)$ hops inside the blocks.
-To make the one-unit gap in \eqref{eq:gap} decisive, we will spend
-$NL\sigma(e)$ hops on transition $e$. If each chain serves $r$ labels,
-the new vertices cost at most $kN(D/r)NLW$ in total. Choosing
-$r=kNW$ makes this at most $NDL$. We now implement these two counts
-while retaining uniqueness.
+Thus $NL$ hops per unit of transit cost make the gap in
+\eqref{eq:gap} decisive. Suppose we can group the $D$ labels into
+classes of size $r$ at each transition. With fewer than $kN$ transitions
+and at most $NLW$ new vertices per chain, we use at most
+$kN(D/r)NLW$ new vertices. Setting $r=kNW$ makes this bound $NDL$.
+The next two sections realize these counts while keeping the
+prescribed routes unique.
 
-\section{Directed lines in a planar lattice}\label{sec:block}
+\section{Directed lines in a lattice}\label{sec:block}
 
-Let $L\ge2$ be an integer and set $D=k^3L$. In each block we use
-$D$ labels $(c,b)\in[k^2]\times[kL]$ for each color $i\in[k]$.
-We call $c$ the \emph{offset}. In order of increasing $t$,
-the line of color $i$ with label $(c,b)$ visits
+Lines of different colors may meet, but a point on a line should
+determine the line once its color is known. We choose the starting
+points to make the labels recoverable and the step vectors to
+measure the loss from changing direction.
+
+Let $L\ge2$ be an integer and set $D=k^3L$. Each color $i\in[k]$
+has $D$ lines in a block, with labels $(c,b)\in[k^2]\times[kL]$.
+We call $c$ the \emph{offset}. In order of increasing $t$, the
+line of color $i$ with label $(c,b)$ visits
 \begin{equation}\label{eq:line}
  z_i(c,b,t)=(c-2ib,b)+t u_i,\qquad
  u_i=(k^2-i^2,i),\qquad t\in[L].
 \end{equation}
-Only listed lattice points are vertices. Equal points in a block are
-identified, and different blocks are disjoint. Join each point on a
-line to the next by a single directed arc of length one, regardless of
-the Euclidean length of $u_i$. Crossings of drawn arcs introduce no
-extra vertices. The term \emph{planar} refers to the ambient lattice
-$\mathbb Z^2$. We assume no planarity of the graph.
+Only the listed points of $\mathbb Z^2$ are vertices. Equal points
+in one block are identified, and different blocks are disjoint.
+Consecutive points on a line form a directed unit arc, regardless
+of the Euclidean length of $u_i$. A crossing or an intermediate
+lattice point does not split an arc.
 
-For the direction $i$, use the linear functional
-$f_i(x,y)=x+2iy$ and put $M_i=k^2+i^2$. The choice of initial
-points and vectors in \eqref{eq:line} gives
+To measure progress in direction $i$, let $f_i(x,y)=x+2iy$ and
+$M_i=k^2+i^2$. Substitution in \eqref{eq:line} gives
 \begin{equation}\label{eq:height}
       f_i(z_i(c,b,t))=c+M_it,\qquad
       f_i(u_j)=M_i-(i-j)^2.
 \end{equation}
-The first identity lets us recover a label at any point of a given color.
-The second measures exactly how much progress in direction $i$ is
-lost by using a different direction.
+The first identity recovers the offset and position of a point
+on a color-$i$ line. The second says exactly how much progress in
+direction $i$ a step of another color loses.
 
 \begin{lemma}\label{lem:block}
 Within one color the lines are vertex-disjoint. One block has between
@@ -237,10 +260,11 @@ $DL$ and $6DL$ vertices and exactly $kD(L-1)$ distinct arcs.
 \begin{proof}
 Given a point $(x,y)$ of color $i$, divide $f_i(x,y)$ by $M_i$.
 Since $0\le c<k^2\le M_i$, the quotient is $t$ and the remainder
-is $c$. Then $b=y-it$. This proves disjointness and gives $DL$
-vertices already in one color. The displacement of each arc has second
-coordinate equal to its color. Thus arcs of different colors are
-distinct as well. All steps increase $x$, so there are no loops.
+is $c$. Then $b=y-it$. This recovers the label and time, giving
+$DL$ distinct vertices in one color. Each of its $D$ lines contributes
+$L-1$ distinct arcs. The second coordinate of the displacement
+determines the color, so the $kD(L-1)$ arcs are distinct. Every
+step increases $x$, ruling out loops.
 
 By \eqref{eq:line} all the points satisfy
 \[
@@ -252,14 +276,15 @@ The rectangle contains $3k^2L\cdot 2kL=6DL$ lattice points.
 \paragraph{A switch that costs no extra hop.}
 Call the points at $t=0$ and $t=L-1$ the start and end of the line.
 The color-$0$ start $z_0(1,0,0)=(1,0)$ is also $z_1(1,0,0)$.
-Take one step of color $1$. It lands at
+A single step of color $1$ reaches
 \[
                   (1,0)+u_1=(k^2,1)=z_0(0,1,1).
 \]
-Another $L-2$ steps of color $0$ reach a color-$0$ end. The visit
-still takes $L-1$ hops. The offset fell from $1$ to $0$, exactly
-compensating for the loss in $f_0$. The important constraint will be
-that the offsets at the two ends of the \emph{entire} route agree.
+Another $L-2$ steps of color $0$ reach the end of a \emph{different}
+color-$0$ line, still in $L-1$ hops. The drop in offset from $1$ to
+$0$ pays exactly for the lost unit of $f_0$. On the prescribed sequence of blocks,
+the initial and final offsets must agree. We will use this constraint
+to rule out a tie.
 
 \section{Shared directed passages}\label{sec:chain}
 
@@ -268,28 +293,31 @@ We now fix the sharing factor and the admissible line lengths by
        r=kNW,\qquad L_0=r^N,\qquad L\in L_0\mathbb Z_{>0},
        \qquad D=k^3L.
 \end{equation}
-Take one copy of the block in Section~\ref{sec:block} for each index.
-For a list $P=(a_0,\ldots,a_s)$ of color $i$, the transition
-$e=(a_h,a_{h+1})$ has position $h$, starting at zero. The ordered
-pair $e$ determines $P,i,h$ by Lemma~\ref{lem:table}.
+Each index receives a copy of the block in Section~\ref{sec:block}.
+Since $r\ge2$, every admissible $L$ is at least two.
+On a list $P=(a_0,\ldots,a_s)$ of color $i$, the transition
+$e=(a_h,a_{h+1})$ has position $h$, starting at zero.
+Lemma~\ref{lem:table} makes $P,i,h$ unique for the ordered pair $e$.
 
 \paragraph{One free digit per transition.}
-Write the second part of every label as
+To share a chain among $r$ labels, we group them by the part of the
+label that the passage must preserve. For $b\in[kL]$ we use $N$
+base-$r$ digits, including leading zeros, and a high part
 \[
             b=b_{\mathrm{high}}r^N+\sum_{d=0}^{N-1} b_d r^d,
              \qquad b_d\in[r].
 \]
-At $e$, group labels by fixing $c$, $b_{\mathrm{high}}$, and all
-digits except $b_h$. There are enough positions since $s<N$.
-As $r^N$ divides $kL$, the range $[kL]$ consists of complete
-blocks of $r^N$ consecutive integers starting at multiples of $r^N$.
-Thus each class has exactly $r$ labels, and there are $D/r$ classes.
-The position counter starts afresh on each list.
+Here $b_{\mathrm{high}}\in[kL/r^N]$. At $e$ we fix the offset $c$,
+the high part and every digit except $b_h$. Since $r^N$ divides
+$kL$, each high part admits every string of $N$ digits. Varying
+$b_h$ thus gives exactly $r$ labels per class and $D/r$ classes.
+The position counter restarts on each list. Within one list the
+positions are distinct and satisfy $0\le h<s<N$.
 
-Figure~\ref{fig:digits} shows the rule with two binary digits.
-If both stages freed the units digit, the two label histories
+Figure~\ref{fig:digits} illustrates the rule with two binary digits.
+If both stages freed the units digit, the histories
 $00\to 00\to 00$ and $00\to 01\to 00$ would have equal cost.
-Using the next digit at the second stage prevents this return.
+Freeing the next digit at the second stage prevents this return.
 
 \begin{figure}[htbp]
 \centering
@@ -329,16 +357,15 @@ exiting the first chain at \texttt{01} leaves only \texttt{01} and
 \label{fig:digits}
 \end{figure}
 
-\paragraph{One chain per class.}
-Set $T_e=NL\sigma(e)$. For each class at $e$, introduce $T_e-1$
-fresh vertices $w_1,\ldots,w_{T_e-1}$ used only by this class at
-this transition. Connect every color-$i$ line end in the class in
-block $a_h$ to $w_1$. Add $w_j\to w_{j+1}$ for $1\le j<T_e-1$.
-From $w_{T_e-1}$ add an arc to every color-$i$ line start in the
-class in block $a_{h+1}$. These are all the arcs we add.
-Each entrance can reach each exit through the chain in exactly
-$1+(T_e-2)+1=T_e$ unit hops. We call such a traversal a
-\emph{passage}.
+The labels in a class share a chain of transit time
+$T_e=NL\sigma(e)\ge2$. Its $T_e-1$ fresh vertices
+$w_1,\ldots,w_{T_e-1}$ belong only to this class at $e$.
+Each color-$i$ line end in the class in block $a_h$ has an arc
+to $w_1$. The middle arcs are $w_j\to w_{j+1}$ for $1\le j<T_e-1$.
+The last vertex $w_{T_e-1}$ has an arc to each color-$i$ line start
+in the class in block $a_{h+1}$. These are the only arcs incident
+to the fresh vertices. Any entrance can lead to any exit in
+$1+(T_e-2)+1=T_e$ hops. We call such a traversal a \emph{passage}.
 
 The graph is simple. Within a class the entrances are distinct and
 the exits are distinct by Lemma~\ref{lem:block}. Chains have disjoint
@@ -346,26 +373,31 @@ sets of fresh vertices, so even lines of different colors sharing
 an endpoint cannot create parallel arcs. The chain arcs cannot be
 loops or coincide with any internal arc of a block.
 
-\paragraph{Generating demands.}
-For each list $P=(a_0,\ldots,a_s)$ of color $i$ and each label
-$(c,b)$, demand the pair from the start of that line in block $a_0$
-to its end in block $a_s$. Distinct lists have different ordered
-endpoint blocks. Within a list the starts distinguish the labels,
-giving $p_0D$ distinct pairs in all.
+A list $P=(a_0,\ldots,a_s)$ of color $i$ and a label $(c,b)$
+specify a \emph{generating demand} from the start of that line in
+block $a_0$ to its end in block $a_s$. Distinct lists have different
+ordered endpoint blocks. On a single list the starts distinguish
+the labels, giving $p_0D$ distinct demands in total.
 
-The \emph{prescribed path} traverses the full line $(i,c,b)$ in each
-successive block, always choosing the exit with its own label.
-The path is simple because $P$ has no repeated index. Its length is
+The \emph{prescribed path} follows the full line $(i,c,b)$ in each
+successive block, always taking the exit with its own label.
+It is simple since $P$ has no repeated index, each line has distinct
+points and the chain interiors are disjoint. Its length is
 \begin{equation}\label{eq:cost}
                    NL S(P)+(s+1)(L-1).
 \end{equation}
 
+\begin{samepage}
 \section{Unique shortest paths in the unit graph}\label{sec:unique}
+
+The switch in Section~\ref{sec:block} costs no extra hop on one visit.
+The endpoints of the full route rule out such a switch in a shortest walk.
 
 \begin{theorem}\label{thm:unique}
 For each generating demand the prescribed path is the unique shortest
 walk. The union of these paths is the whole arc set.
 \end{theorem}
+\end{samepage}
 
 \begin{proof}
 Fix a demand given by a list $P=(a_0,\ldots,a_s)$ of color $i$ and
@@ -375,13 +407,14 @@ the exits from the chains.
 
 \medskip\noindent\emph{The block sequence.}
 Since both endpoints are in blocks, every time $R$ enters a chain
-it must complete a passage. Recording the initial block and each
-subsequent arrival gives a table walk $Q$ with the endpoints of $P$.
-This permits repeated blocks and visits using no internal arcs.
+it must complete a passage. Only passages change blocks. Recording
+the initial block and each arrival in order, with multiplicities,
+gives a table walk $Q$ with the endpoints of $P$. We retain even
+visits on which $R$ uses no internal arc.
 
 If $Q\ne P$, the passages alone take at least $NL(S(P)+1)$ hops by
-\eqref{eq:gap}. Even granting $R$ free travel inside every block, the
-excess over the full cost \eqref{eq:cost} is at least
+\eqref{eq:gap}. Since $s+1\le N$, their cost exceeds the entire
+prescribed length \eqref{eq:cost} by at least
 \[
                   NL-(s+1)(L-1)\ge N>0.
 \]
@@ -390,10 +423,10 @@ color $i$ of its entrances and exits, and the total passage cost is
 $NL S(P)$. There may still be many choices of chains.
 
 \medskip\noindent\emph{The directions inside the blocks.}
-On its visit to $a_j$, the walk goes from a color-$i$ start with
-offset $c_j^-$ to a color-$i$ end with offset $c_j^+$. This applies
-also to the two outside endpoints. Each passage preserves the offset,
-so
+Each passage runs from a color-$i$ end to a color-$i$ start.
+The demand fixes the first start and last end. Write $c_j^-$ and
+$c_j^+$ for the offsets at the start and end of visit $j$.
+A passage can change $b$ but preserves the offset, so
 \begin{equation}\label{eq:offset}
           c_0^-=c_s^+=c,\qquad c_j^+=c_{j+1}^- \quad(0\le j<s).
 \end{equation}
@@ -413,37 +446,38 @@ $\sum_j(c_j^+-c_j^-)=0$. Summing over the visits yields
        M_i\left(\sum_{j=0}^s m_j-(s+1)(L-1)\right)
                =\sum_{j=0}^s\sum_{a\in R_j}(i-\ell(a))^2 .
 \end{equation}
-Thus $R$ is at least as long as the prescribed path. At equality
-every internal arc has color $i$. The lines of this color are
-vertex-disjoint, and only the last point of such a line is an end
-of this color. Hence each visit follows its incoming line all the
-way to its end, retaining the entire label.
+The passage costs agree, so the expression in parentheses in
+\eqref{eq:squares} is the excess length of $R$. It is nonnegative,
+and vanishes exactly when every internal step has color $i$.
+In this case Lemma~\ref{lem:block} forces each visit to follow its
+incoming line. Only the last point of that line is a color-$i$ end,
+so the visit preserves the entire label.
 
 \medskip\noindent\emph{The exits.}
-At equality the only opportunities to change $b$ are the passages.
-At position $h$ only digit $b_h$ can change. Its value on entry is
-still the original one, and its value on exit persists to the final
-block. The final vertex determines the demanded label by
-Lemma~\ref{lem:block}, so these two values coincide. This holds for
-every position. The high part and unused digits never change.
-For the prescribed transition the current line end has exactly
-one entrance, the chain has a unique interior route, and the matching
-exit is unique. This proves uniqueness of the entire walk.
+At equality only a passage can change $b$. Consider position $h$
+on $P$. No earlier passage freed $b_h$, so on entry this digit
+still has its original value. No later passage frees it, so its
+exit value persists to the last block. By Lemma~\ref{lem:block}
+the final vertex determines the demanded label. Hence these values
+agree for each $h$. The high part and unused digits never change.
+For the prescribed transition the current line end has just one
+entrance, the chain has a unique interior route, and only one exit
+has the required label. This proves uniqueness.
 
-\medskip\noindent\emph{Coverage.}
-Each block occurs on a list of each color, and that list has a demand
-for every line label. Thus every internal arc is used. For each chain,
-the demand for a label in its class uses the entrance and exit of that
-label. All $r$ of these demands use every middle arc. This covers
-all arcs.
+To see coverage, fix a block and a color. The list of this color
+through the block has a demand for each line label, so its paths
+cover every internal arc of that color. At each chain the $r$
+demands for its class use their respective entrances and exits,
+and each uses every middle arc.
 \end{proof}
 
-Deleting any arc therefore increases a demanded distance, possibly to
-infinity. The conclusion holds for a preserver of minimum size,
-regardless of how one might select paths for other vertex pairs.
+If a preserver omitted an arc, a demand whose path uses that arc
+would need a second shortest walk in the original graph. Thus every
+arc is forced.
 
 \section{The pair budget and arbitrary orders}\label{sec:count}
 
+How many forced arcs do we obtain for a given number of vertices?
 Let $n_*,m_*,p_*$ be the numbers of vertices, arcs and generating
 demands before padding. Write $v_B$ for the number of vertices in
 a block. Counting the contribution of each chain gives
@@ -462,35 +496,39 @@ by $r=kNW$. With Lemma~\ref{lem:block} and \eqref{eq:p0}, this gives
   p_*^2 &\le \frac{N}{k^4}D^2=\frac{NDL}{k}\le\frac{n_*}{k}.
   \label{eq:budget}
 \end{align}
-The equality uses $D=k^3L$. Increasing $L$ to accommodate the digits
-multiplies $p_*^2$ and the block volume by the same factor.
+The equality in \eqref{eq:budget} uses $D=k^3L$. For fixed $k$,
+both $p_*^2$ and the lower bound $NDL$ on the number of block
+vertices are proportional to $L^2$. Thus the digit requirement can
+force $L$ to be large without changing the ratio $p_*^2/(NDL)$.
 
-\paragraph{Filling the gaps between orders.}
-For fixed $k$ define $T(k)=7Nk^3L_0^2$ with the parameters in
-\eqref{eq:grid} and \eqref{eq:radix}. These thresholds tend to
-infinity. Given $n\ge T(2)$ choose the largest $k$ with $T(k)\le n$
-and take
+We can now vary $L$ through multiples of $L_0$ and fill the remaining
+space with isolated vertices. For each $k\ge2$ put
+$T(k)=7Nk^3L_0^2$, using \eqref{eq:grid} and \eqref{eq:radix}.
+Since $T(k)\to\infty$, for $n\ge T(2)$ there is a largest $k\ge2$
+with $T(k)\le n$. For this $k$ we round down by setting
 \[
               a=\left\lfloor\sqrt{n/T(k)}\right\rfloor,
                   \qquad L=aL_0 .
 \]
-This is an admissible multiple, and $a\ge1$ gives
+Then $L$ is admissible, and $a\ge1$ gives $(a+1)^2\le4a^2$. Hence
 \begin{equation}\label{eq:round}
        7NDL=T(k)a^2\le n<T(k)(a+1)^2\le 28NDL.
 \end{equation}
-In particular $n_*\le n$. Using $L\ge2$ in \eqref{eq:size}, we get
+By \eqref{eq:size} we have $n_*\le n$. Since $L-1\ge L/2$, we get
 \begin{equation}\label{eq:force}
                 m_*\ge \tfrac12 kNDL\ge kn/56 .
 \end{equation}
 
-Add $n-n_*$ isolated vertices. By \eqref{eq:budget} we already have
+Adding $n-n_*$ isolated vertices leaves every demanded distance
+unchanged. By \eqref{eq:budget},
 $p_*\le\lfloor\sqrt{n/k}\rfloor\le\pairs$. Each arc gives a
-distinct ordered pair at distance one. None is a generating demand,
-since \eqref{eq:cost} is greater than one and is shortest. By
-\eqref{eq:force} there are at least $\pairs$ arcs for all sufficiently
-large $n$. Choose exactly $\pairs-p_*$ of their endpoint pairs.
-Each added demand has a unique one-hop path by simplicity.
-The original demands still force every arc.
+distinct ordered pair at distance one. No such pair is a generating
+demand, since \eqref{eq:cost} exceeds one and is shortest by
+Theorem~\ref{thm:unique}. By \eqref{eq:force},
+$m_*\ge n/28\ge\sqrt n$ for sufficiently large $n$.
+We add exactly $\pairs-p_*$ of these one-hop demands.
+Simplicity gives each a unique shortest path, and the generating
+demands still force every arc.
 
 \paragraph{Inverting the threshold.}
 All logarithms are natural. Stirling's estimate yields
@@ -504,11 +542,13 @@ It follows from $L_0=r^N$ that
    \log T(k)&=2N\log r+\log(7Nk^3),\\
    \log\log T(k)&=\log N+O(\log\log N)\sim 2k^2\log k .
 \end{align*}
-The orders themselves may be very far apart. Their double logarithms
-have successive ratio tending to one, since
+For any fixed $K\ge2$, once $n\ge T(K)$ our choice gives $k\ge K$.
+Thus $k$ tends to infinity with $n$. Maximality gives
+$T(k)\le n<T(k+1)$. Although the thresholds may be far apart,
+$\log\log T(k+1)/\log\log T(k)\to1$ since
 $(k+1)^2\log(k+1)/(k^2\log k)\to1$.
-The maximal choice of $k$ tends to infinity with $n$, and
-$T(k)\le n<T(k+1)$. Squeezing and taking one further logarithm gives
+Squeezing $\log\log n$ between these two double logarithms and
+then taking one further logarithm gives
 \[
        \log\log n\sim 2k^2\log k,\qquad
        \log\log\log n\sim 2\log k,\qquad
@@ -517,20 +557,25 @@ $T(k)\le n<T(k+1)$. Squeezing and taking one further logarithm gives
 Together with \eqref{eq:force} and Theorem~\ref{thm:unique}, this
 proves Theorem~\ref{thm:main} subject only to Lemma~\ref{lem:table}.
 
-In fact the $p_*$ original demands suffice, and \eqref{eq:budget} gives
-$p_*=o(\sqrt n)$. This excludes a linear guarantee at every fixed
-positive multiple of $\sqrt n$. It gives no superlinear lower
-bound at $p=\lfloor n^{1/2-\delta}\rfloor$ for any fixed
-$0<\delta<1/2$.
+The generating demands alone force the graph. By \eqref{eq:budget},
+$p_*/\sqrt n\le1/\sqrt k\to0$. For each fixed $\alpha>0$,
+\eqref{eq:force} therefore gives, for sufficiently large $n$,
+\[
+             p_*\le\lfloor\alpha\sqrt n\rfloor\le m_* .
+\]
+The same one-hop padding reaches exactly $\lfloor\alpha\sqrt n\rfloor$
+demands. This construction gives no superlinear lower bound at
+$p=\lfloor n^{1/2-\delta}\rfloor$ for fixed $0<\delta<1/2$.
 
 \section{The finite ordered grid table}\label{sec:grid}
 
-We prove Lemma~\ref{lem:table} following Wu and Peng~\cite{wp}.
-The issue is to obtain many transitions from few lists. If a list
-were specified by one line in each of $k$ square grids, even $q$
-choices per grid would give $q^k=\sqrt N$ lists in one color.
-We leave one grid unrestricted in each color. Its order must then
-coexist with the line orders imposed on it by all the other colors.
+It remains to prove Lemma~\ref{lem:table}, which makes a wrong
+sequence of blocks expensive. We follow Wu and Peng~\cite[proof of
+Theorem~2]{wp}. Specifying a line in each of $k$ grids
+would use $q^k=\sqrt N$ lists in one color even with only $q$
+choices per grid. Leaving one grid unrestricted saves a factor of
+$q$. The difficulty is to order that grid compatibly with the
+line orders imposed on it by the other colors.
 
 \subsection{Partitions and orders}
 
@@ -543,16 +588,19 @@ For grid $a$ and color $i\ne a$ set
                    s_{ai}=((i-a)\bmod k)-1
 \]
 using residues in $[k]$. In each row and each column the off-diagonal
-entries run once through $0,\ldots,k-2$. For color $i$, partition the
-indices by their tuples of integer labels
+entries run once through $0,\ldots,k-2$. For color $i$ we group
+the indices by their tuples of ordinary integer labels
 \begin{equation}\label{eq:labels}
                        (y_a+s_{ai}x_a)_{a\ne i}.
 \end{equation}
-In each nonempty class use lexicographic order, reading the grids
-from $0$ to $k-1$. The key at grid $a$ is $x_a$ if $a\ne i$,
-and $(-x_a,y_a)$ if $a=i$. Thus the free grid is read in decreasing
-$x$, and every constrained line in increasing $x$. There are no ties,
-since on a constrained line the label and $x_a$ determine $y_a$.
+Any fixed order of the grids works if we use the same order for
+the place values below. We read them from $0$ to $k-1$.
+Within each nonempty class we use lexicographic order, with key
+$x_a$ at grid $a\ne i$ and $(-x_a,y_a)$ at grid $i$.
+Thus the free grid runs in decreasing $x$, breaking ties by
+increasing $y$. Constrained lines run in increasing $x$.
+There are no ties in the full key, since on a constrained line
+the label and $x_a$ determine $y_a$.
 
 For instance, with $k=3$ the array of slope parameters is
 \[
@@ -578,12 +626,13 @@ colors gives
 
 \subsection{A strict comparison on every forward segment}
 
-We seek integer functions $H_i$ for which each forward move on a
-color-$i$ list gives $H_i$ a strictly larger increment than any
-$H_j$ with $j\ne i$.
-A quadratic expression selects the slope of a constrained line.
-A large coefficient on the free grid rewards a move in decreasing
-$x$. Set $A=4k^2q$, so $B=4Aq$, and define
+To separate ordered endpoints we need a comparison even for
+nonconsecutive indices. We seek integer functions $H_i$ such that
+on any forward move in a color-$i$ list, the increment of $H_i$
+strictly exceeds that of each $H_j$ with $j\ne i$. A quadratic dependence
+on the slope selects the correct column on a constrained grid. On the
+free grid a large coefficient rewards decreasing $x$.
+Set $A=4k^2q$, so $B=4Aq$, and put
 \begin{align}
  h_{ai}(x,y)&=
  \begin{cases}
@@ -604,15 +653,15 @@ Consider the first differing grid $a$ and put
 $d=\Delta x_a$, $e=\Delta y_a$. At this grid each line form with
 parameter $t$ has range contained in $[-(t+1)^2(q-1),0]$.
 
-\paragraph{The free grid, $a=i$.}
-If $d<0$, the increment $-Ad$ is at least $A$, whereas every line
-form has increment at most $(k-1)^2(q-1)<A$. If $d=0$, the order
-forces $e>0$. The free form has increment zero and every line form
+If the first differing grid is free ($a=i$), either $d<0$ or
+$d=0$ and $e>0$. For $d<0$ the increment $-Ad$ is at least $A$,
+whereas every line form gains at most $(k-1)^2(q-1)<A$.
+For $d=0$ the free form has increment zero and every line form
 has increment $-(2t+1)e<0$.
 
-\paragraph{A constrained grid, $a\ne i$.}
-Write $s=s_{ai}$. We have $d>0$ and $e=-sd$ by \eqref{eq:labels}.
-For a line form with parameter $t$ the increment is
+Otherwise $a\ne i$. With $s=s_{ai}$ we have $d>0$ and $e=-sd$
+by \eqref{eq:labels}. Which line form has the largest increment?
+For parameter $t$ the increment is
 \[
         -(2t+1)e-t^2d
            =\bigl(s^2+s-(s-t)^2\bigr)d .
@@ -633,17 +682,18 @@ possible loss is at most
 Earlier grids contribute zero, proving \eqref{eq:win}.
 
 If two colors put the same two indices in the same order,
-\eqref{eq:win} would give opposite strict inequalities. In particular, if two lists of different
-colors meet several times, they see their common indices in reverse
-order. Within one color the lists are disjoint. Hence all ordered endpoint pairs are
-distinct, and every transition occurs just once. The lists have
-$kN$ index occurrences in total and therefore $kN-p_0$ transitions.
+\eqref{eq:win} would give opposite strict inequalities. Thus two
+lists of different colors see their common indices in reverse
+order. Lists of a single color are disjoint. It follows that the
+ordered endpoint pairs are distinct and each transition occurs
+just once. Subtracting one per list from the $kN$ index occurrences
+gives $kN-p_0$ transitions.
 
 \subsection{Integer transit times}
 
-The largest increment in \eqref{eq:win} need not be positive, but
-it strictly exceeds the mean. Subtract the mean and clear the
-denominator by setting
+The largest increment in \eqref{eq:win} can be zero, as when only
+the free $y$ increases. It still exceeds the mean. We subtract
+the mean and clear the denominator by setting
 \[
                    F_i=kH_i-\sum_{j\in[k]} H_j .
 \]
@@ -660,47 +710,60 @@ All the values lie in the same interval of width less than $B^k/2$,
 so $|\Delta H_j|<B^k/2$. Each advantage is less than $B^k$, giving
 $1\le\sigma(e)<kB^k=W$.
 
-Now fix a list $P$ of color $i$. On any transition $e$ of color $j$
-we have
+Fix a list $P$ of color $i$. The reduced cost of a transition $e$
+of color $j$ with respect to $F_i$ is
 \[
              \sigma(e)-\Delta F_i=k(\Delta H_j-\Delta H_i).
 \]
-This is zero if $j=i$ and at least $k$ otherwise. The increments
-of $F_i$ telescope along any table walk $Q$ with the endpoints of
-$P$, even when $Q$ repeats indices. Their sum is $S(P)$. Thus
-a walk using another color has cost at least $S(P)+k$. A walk
-using only color $i$ must follow $P$, since the transitions of that
-color form disjoint directed chains. This proves \eqref{eq:gap} and
-completes the proof of Lemma~\ref{lem:table}.
-\hfill$\square$
+This is zero for $j=i$ and at least $k$ otherwise. Along any table
+walk $Q$ with the endpoints of $P$, the increments of $F_i$
+telescope to $S(P)$, even when $Q$ repeats indices. A walk using
+another color therefore costs at least $S(P)+k$. A walk using
+only color $i$ must follow $P$, since the transitions of that
+color form disjoint directed chains. This proves \eqref{eq:gap}
+and completes the proof of Lemma~\ref{lem:table}.\enspace\hfill$\square$
 
 \section*{Finite checks}
 
-The accompanying Python program checks the transition inequalities
-on finite grid products and the line identities on individual blocks.
-On small auxiliary tables it expands every unit arc and uses
-breadth-first search to test distances, uniqueness and coverage.
-Reusing one digit produces ties, and equalizing the lengths of
-competing passages produces shortcuts. These examples test the routing
-argument and exceed the square-root pair budget. The program also
-checks finite instances of the counting and rounding inequalities.
-The proof for arbitrary $k$ and all sufficiently large $n$ is analytic.
+The program \texttt{verify.py} checks transition inequalities on
+finite grid products and line identities on individual blocks.
+On small auxiliary tables it expands the unit graph and uses
+breadth-first search to test distances, uniqueness and arc coverage.
+Reusing a digit produces ties. Equalizing passage lengths in an
+example with a bypass produces shortcuts. These examples exceed
+the square-root pair budget.
+
+The program also tests finite instances of the counting and rounding
+inequalities. For each $k\ge2$ the construction is finite. The rounding
+and inversion in Section~\ref{sec:count} give the bound for every
+sufficiently large $n$.
 
 \section*{Formalization}
 
-A companion Lean~4 archive (\nolinkurl{unweighted-directed-distance-preservers-lean4-v101.tar.gz}) formalizes all four numbered results in this paper: Theorem~\ref{thm:main}, Lemma~\ref{lem:table}, Lemma~\ref{lem:block}, and Theorem~\ref{thm:unique}. Because the archive uses a flat layout containing its own \texttt{README.md} and \texttt{LICENSE}, extract it into a fresh subdirectory and run the bundled checksum and integrity checks there:
-\begin{quote}\footnotesize\ttfamily
-mkdir -p lean4\\
-tar -xzf unweighted-directed-distance-preservers-lean4-v101.tar.gz -C lean4\\
-(cd lean4 \&\& shasum -a 256 -c SHA256SUMS \&\& python3 -IB -W error check\_bundle.py)
-\end{quote}
+The companion Lean~4 archive
+\nolinkurl{unweighted-directed-distance-preservers-lean4-v102.tar.gz}
+formalizes Theorem~\ref{thm:main}, Lemmas~\ref{lem:table}
+and~\ref{lem:block}, and Theorem~\ref{thm:unique}. Its proof of
+Theorem~\ref{thm:main} uses the bound $\gain\le20k$ for the chosen
+$k$ and sufficiently large $n$, which suffices with $c=1/1120$.
 
+The archive contains its own \texttt{README.md} and \texttt{LICENSE}
+at the top level. The paper's \texttt{README.md} gives commands to
+extract it into an empty directory, check \texttt{SHA256SUMS} with
+\texttt{shasum} and run \texttt{check\_bundle.py} with Python.
+These checks verify the files and the records of earlier proof
+replays. The archive's \texttt{README.md} gives separate instructions
+for running the proof checkers.
+
+\begin{samepage}
 \section*{Author contributions and use of AI}
 
 Qian Peng and Peiwei Wu conceived the research program, formulated the theoretical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
+\par
+\end{samepage}
 
-\clearpage
-\begin{thebibliography}{11}
+\begin{thebibliography}{12}
+\raggedright
 
 \bibitem{ab}
 Amir Abboud and Greg Bodwin.
@@ -711,12 +774,13 @@ Amir Abboud and Greg Bodwin.
 Amir Abboud and Greg Bodwin.
 \href{https://doi.org/10.1137/21M1442176}{Reachability preservers: New extremal bounds and approximation algorithms}.
 \emph{SIAM Journal on Computing}, 53(2):221--246, 2024.
+\href{https://arxiv.org/abs/1710.11250v3}{arXiv:1710.11250v3}.
 
 \bibitem{bod}
 Greg Bodwin.
 \href{https://doi.org/10.1137/19M123662X}{New results on linear size distance preservers}.
 \emph{SIAM Journal on Computing}, 50(2):662--673, 2021.
-\href{https://arxiv.org/abs/1605.01106}{arXiv:1605.01106}.
+\href{https://arxiv.org/abs/1605.01106v4}{arXiv:1605.01106v4}.
 
 \bibitem{bh}
 Greg Bodwin, Gary Hoppenworth, Virginia Vassilevska Williams, Nicole
@@ -728,7 +792,6 @@ In \emph{ICALP}, LIPIcs 297, pp.~28:1--28:17, 2024.
 Greg Bodwin and Virginia Vassilevska Williams.
 \href{https://doi.org/10.1145/3490147}{Better distance preservers and additive spanners}.
 \emph{ACM Transactions on Algorithms}, 17(4), Article~36, 2021.
-\href{https://arxiv.org/abs/1505.05599}{arXiv:1505.05599}.
 
 \bibitem{ce}
 Don Coppersmith and Michael Elkin.
@@ -738,31 +801,38 @@ Don Coppersmith and Michael Elkin.
 \bibitem{gp}
 Naomi Green-Maimon and Merav Parter.
 Distance preservers of nearly conjectured size.
-\href{https://arxiv.org/abs/2612.23379}{arXiv:2612.23379}, 2026.
+\href{https://arxiv.org/abs/2612.23379v1}{arXiv:2612.23379v1}, 2026.
 
 \bibitem{hxx}
 Gary Hoppenworth, Yinzhan Xu, and Zixuan Xu.
 \href{https://doi.org/10.1137/1.9781611978322.150}{New separations and reductions for directed hopsets and preservers}.
 In \emph{SODA}, pp.~4405--4443, 2025.
 Preprint titled \emph{New separations and reductions for directed
-preservers and hopsets}, \href{https://arxiv.org/abs/2411.08151}{arXiv:2411.08151}.
+preservers and hopsets}, \href{https://arxiv.org/abs/2411.08151v2}{arXiv:2411.08151v2}.
 
 \bibitem{lin}
 Peiyuan Lin.
 Weighted distance preservers via four-path tail swaps.
-\href{https://arxiv.org/abs/2612.47691}{arXiv:2612.47691}, 2026.
+\href{https://arxiv.org/abs/2612.47691v1}{arXiv:2612.47691v1}, 2026.
 
 \bibitem{pat}
 Mihai P\u{a}tra\c{s}cu.
 \href{https://doi.org/10.1137/09075336X}{Unifying the landscape of cell-probe lower bounds}.
 \emph{SIAM Journal on Computing}, 40(3):827--847, 2011.
-\href{https://arxiv.org/abs/1010.3783}{arXiv:1010.3783}.
+\href{https://arxiv.org/abs/1010.3783v1}{arXiv:1010.3783v1}.
+
+\bibitem{pw}
+Qian Peng and Peiwei Wu.
+A power saving for exact distance preservers in weighted directed graphs.
+Zenodo preprint, 2026.
+\href{https://doi.org/10.5281/zenodo.25846638}{doi:10.5281/zenodo.25846638}.
 
 \bibitem{wp}
 Peiwei Wu and Qian Peng.
-\href{https://github.com/zxcipo753/weighted-directed-distance-preservers-superlinear-sqrt-n}{A superlinear lower bound for weighted directed distance preservers with $\pairs$ pairs}.
-Preprint, 2026.
-\href{https://doi.org/10.5281/zenodo.25828048}{doi:10.5281/zenodo.25828048}.
+A superlinear lower bound for weighted directed distance preservers
+with $\pairs$ pairs.
+Zenodo preprint, 2026.
+\href{https://doi.org/10.5281/zenodo.25852311}{doi:10.5281/zenodo.25852311}.
 
 \end{thebibliography}
 \end{document}

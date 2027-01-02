@@ -1,5 +1,5 @@
 cff-version: "1.2.0"
-message: "Please cite this work when using the construction or the verification program."
+message: "If you use the construction or the verification program, please cite the accompanying preprint."
 type: software
 title: "A superlinear lower bound for unweighted directed distance preservers with ⌊√n⌋ pairs"
 authors:
@@ -10,9 +10,10 @@ authors:
   - family-names: "Wu"
     given-names: "Peiwei"
     orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "1.0.1"
+version: "1.0.2"
+# Zenodo concept DOI for the preprint series
 doi: "10.5281/zenodo.25830057"
-date-released: "2026-12-31"
+date-released: "2027-01-02"
 repository-code: "https://github.com/zxcipo753/unweighted-directed-distance-preservers-superlinear-sqrt-n"
 license: MIT
 keywords:
@@ -20,3 +21,22 @@ keywords:
   - unweighted directed graphs
   - unique shortest paths
   - lower bounds
+preferred-citation:
+  type: unpublished
+  status: preprint
+  title: "A superlinear lower bound for unweighted directed distance preservers with ⌊√n⌋ pairs"
+  authors:
+    - family-names: "Peng"
+      given-names: "Qian"
+      email: "qianpeng@student.unimelb.edu.au"
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+    - family-names: "Wu"
+      given-names: "Peiwei"
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+  publisher:
+    name: "Zenodo"
+  year: 2026
+  date-published: "2026-12-31"
+  version: "1.0.2"
+  doi: "10.5281/zenodo.25830057"
+  license: MIT
